@@ -1,0 +1,30 @@
+groups:
+  - name: integrity_alerts
+    interval: 30s
+    rules:
+      - alert: HighModifiedFiles
+        expr: integrity_current_modified > 5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High number of modified files detected"
+          description: "Modified files count is {{ $value }}. Possible security breach."
+      
+      - alert: SystemUnhealthy
+        expr: integrity_system_healthy == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Integrity check system is unhealthy"
+          description: "System reported errors during integrity check"
+      
+      - alert: CheckDurationHigh
+        expr: integrity_check_duration_seconds > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Integrity check taking too long"
+          description: "Check duration is {{ $value }} seconds. Performance degradation detected."

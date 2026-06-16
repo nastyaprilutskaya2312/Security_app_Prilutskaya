@@ -1,0 +1,70 @@
+{
+  "test_suite": "Container Security Integrity Test",
+  "version": "1.0",
+  "date": "2026-05-14",
+  "reference_hashes": {
+    "banking_app.exe": "06815550331e56c9dffdb9f1916dc529",
+    "config.ini": "812dc9544b68e0078e8dae11f367b956",
+    "payment_gateway.dll": "4c09e83cc8a142f17c8e5a63edb770aa",
+    "ssl_cert.pem": "9d29796349f2e0bc3628a9217295b48e",
+    "database.db": "83644faae9431f1e61942921a0c7c725"
+  },
+  "test_files": [
+    {
+      "name": "banking_app.exe",
+      "expected_status": "OK",
+      "description": "Original banking application file"
+    },
+    {
+      "name": "config.ini",
+      "expected_status": "OK",
+      "description": "Original config file"
+    },
+    {
+      "name": "payment_gateway.dll",
+      "expected_status": "MODIFIED",
+      "description": "Modified DLL with malicious code"
+    },
+    {
+      "name": "ssl_cert.pem",
+      "expected_status": "MODIFIED",
+      "description": "Modified SSL certificate"
+    },
+    {
+      "name": "database.db",
+      "expected_status": "MODIFIED",
+      "description": "Modified database with SQL injection"
+    },
+    {
+      "name": "unknown_module.bin",
+      "expected_status": "UNKNOWN",
+      "description": "File not in reference database"
+    },
+    {
+      "name": "temp.log",
+      "expected_status": "UNKNOWN",
+      "description": "Temporary log file"
+    },
+    {
+      "name": "empty_file.txt",
+      "expected_status": "UNKNOWN",
+      "description": "Empty file (edge case)"
+    },
+    {
+      "name": "very_large_file.bin",
+      "expected_status": "UNKNOWN",
+      "description": "Large file 1MB for performance test"
+    },
+    {
+      "name": "special_chars_file.exe",
+      "expected_status": "UNKNOWN",
+      "description": "File with special characters in name"
+    }
+  ],
+  "expected_summary": {
+    "total_files": 10,
+    "OK": 2,
+    "MODIFIED": 3,
+    "UNKNOWN": 5
+  }
+}
